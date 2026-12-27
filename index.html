@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Park Experience – Acoustic Live Music. Aleida en René maken samen akoestische muziek met invloeden uit pop, jazz, blues en rock.">
+<title>The Park Experience | Acoustic Live Music</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Open+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #080808;
+    --grey: #555354;
+    --lightgrey: #dedcdc;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--grey);
+    color: var(--white);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.65;
+}
+
+h1, h2, h3 {
+    font-family: 'Open Sans', Arial, sans-serif;
+    line-height: 1.25;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(36px, 5vw, 68px);
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: clamp(28px, 3vw, 38px);
+}
+
+h3 {
+    font-size: 25px;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+    transition: background 0.3s;
+}
+
+header.scrolled,
+header.menu-open {
+    background: var(--black);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 4%;
+    gap: 25px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    border-bottom: 2px solid white;
+}
+
+.button {
+    display: inline-block;
+    background: white;
+    color: #333;
+    text-decoration: none;
+    padding: 10px 30px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.button:hover {
+    background: #dedcdc;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 0;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 25px 80px;
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.65),
+            rgba(0,0,0,0.65)
+        ),
+        url('images/homepage.webp')
+        center center / cover no-repeat;
+}
+
+.hero h2 {
+    margin: 0;
+    font-size: clamp(23px, 3vw, 36px);
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-decoration: none;
+    font-size: 28px;
+}
+
+.container {
+    width: 84%;
+    max-width: 1240px;
+    margin: auto;
+}
+
+.about {
+    padding: 65px 0 80px;
+}
+
+.about p {
+    margin-top: 0;
+}
+
+.musicians {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 75px;
+}
+
+.musician {
+    background: var(--lightgrey);
+    color: #333;
+}
+
+.musician img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #444;
+}
+
+.biography {
+    padding: 30px;
+}
+
+.biography p {
+    margin-bottom: 0;
+}
+
+.road {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 25px;
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.45),
+            rgba(0,0,0,0.45)
+        ),
+        url('images/on-the-road-again.webp')
+        center center / cover no-repeat;
+}
+
+.road-content {
+    max-width: 850px;
+}
+
+.road h2 {
+    font-size: clamp(34px, 5vw, 65px);
+    margin-bottom: 25px;
+}
+
+.road .button {
+    margin-top: 20px;
+}
+
+footer {
+    background: var(--black);
+    padding: 35px 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+@media (max-width: 900px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: var(--black);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    header.menu-open .nav-links {
+        display: flex;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .musicians {
+        grid-template-columns: 1fr;
+        margin-top: 40px;
+    }
+
+    body {
+        font-size: 17px;
+    }
+
+    .hero {
+        background-position: center;
+    }
+
+    .biography {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="header">
+    <nav aria-label="Hoofdnavigatie">
+
+        <button class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Menu openen"
+                aria-expanded="false"
+                aria-controls="nav-links">
+            ☰
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="fotos.html">Foto's</a>
+            <a href="videos.html">Video's</a>
+            <a href="repertoire.html">Repertoire</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <a href="contact.html" class="button">
+            Neem contact op
+        </a>
+
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <div>
+        <h1>The Park Experience</h1>
+        <h2>Acoustic Live Music</h2>
+    </div>
+
+    <a href="#hoe-het-begon"
+       class="scroll-down"
+       aria-label="Lees verder">▼</a>
+</section>
+
+<section class="about" id="hoe-het-begon">
+
+    <div class="container">
+
+        <h2>Hoe het begon</h2>
+
+        <p>
+            In de zomer van 2022 zat Aleida (Friezin uit de pop en jazz hoek) haar favoriete liedjes te spelen bij een koffietent in het Amsterdamse Westerpark. Een luisterende bezoeker hoorde van Aleida dat zij een solist miste en belde René (Limburger uit de blues en rock scene). Ze hadden direct een muzikale klik en kwamen dan ook vaak samen op die bijzondere plek om hun muzikale passie en inspiratie te delen en voor koffiedrinkende parkbezoekers te spelen. Aleida speelt gitaar en dwarsfluit en René gitaar en mondharmonica en ze zingen covers in een unieke eigen uitvoering. Inmiddels als u ze treft in het park bij de De Parkwachter zijn er verschillende andere muzikanten die regelmatig bij ze aanschuiven.
+        </p>
+
+        <div class="musicians">
+
+            <article class="musician">
+
+                <img src="images/aleida.webp"
+                     alt="Aleida speelt gitaar in het Westerpark"
+                     loading="lazy">
+
+                <div class="biography">
+
+                    <h3>Aleida</h3>
+
+                    <p>
+                        Mijn passie is muziek en dat is al sinds de kleuterschool. Toen ik als (b)engeltje een lied mocht zingen tijdens de kerstviering, wist ik: dit ben ik. Jarenlang heb ik gezongen in een kinderkoor, heb ik dwarsfluit leren spelen en speelde ik in verschillende bands. Op mijn 34e heb ik het roer omgegooid, mijn kantoorbaan opgezegd en besloten om van de muziek te gaan leven. Inmiddels is dit alweer 25 jaar geleden. De eerste tien jaar werkte ik bij de Party Company in Amsterdam, waar ik hoofdrollen vertolkte als zangeres en entertainer in hun dinnershows. Tegenwoordig heb ik mijn passie voor zingen uitgebreid met mijn liefde voor gitaarspelen en begeleid ik mijzelf inmiddels al ruim tien jaar op de gitaar in verschillende bezettingen en stijlen. Voor meer informatie bekijk mijn website
+                        <a href="https://aleida.nl/"
+                           target="_blank"
+                           rel="noopener noreferrer">aleida.nl</a>
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="musician">
+
+                <img src="images/rene.webp"
+                     alt="René speelt gitaar in het Westerpark"
+                     loading="lazy">
+
+                <div class="biography">
+
+                    <h3>René</h3>
+
+                    <p>
+                        Samen muziek maken is verslavend en bovendien sociaal en gezond. Als 8-jarige begon ik op een houten blokfluit te spelen en daarna heb ik bij een Limburgs harmonieorkest klarinet, trombone en trommel gespeeld. Op mijn 18e kocht ik een tenor saxofoon, maar door het tijdrovende werk in de horeca, heb ik tot mijn 44e nauwelijks iets gespeeld. Toen stopte ik met roken en heb toen de gitaar en mondharmonica als gezond alternatief opgepakt. Nu zit ik in diverse bandjes, waar ik grenzeloos kan genieten van de voorbereidingen om er samen een feestje van te maken op het podium van de lokale kroeg of bij het kampvuur op een camping. Momenteel zing en speel ik vooral blues- en rock covers, maar ik ben tevens bezig eigen muziek te ontwikkelen. The future is music!
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="road">
+
+    <div class="road-content">
+
+        <h2>On The Road Again</h2>
+
+        <p>
+            Ook deze zomer gaat The Park Experience op Camping Tour om met hun muziek verbinding te creëren met de andere camping gasten om in een gezamenlijke vibe te komen. Volg hun Blog om op de hoogte te blijven waar zij zijn neer gestreken.
+        </p>
+
+        <a href="blog.html" class="button">Blog</a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>© The Park Experience</p>
+    <p>Acoustic Live Music</p>
+    <p><a href="contact.html">Contact</a></p>
+</footer>
+
+<script>
+const header = document.getElementById('header');
+const menuToggle = document.getElementById('menu-toggle');
+
+function updateHeader() {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+}
+
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+
+menuToggle.addEventListener('click', function () {
+    const isOpen = header.classList.toggle('menu-open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Menu sluiten' : 'Menu openen'
+    );
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+});
+</script>
+
+</body>
+</html>
