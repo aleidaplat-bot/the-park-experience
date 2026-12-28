@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repertoire | The Park Experience</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #555353;
+    color: #fff;
+    font-family: Georgia, serif;
+}
+
+header {
+    background: #0b0b0b;
+    padding: 30px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    padding-bottom: 6px;
+}
+
+nav a.active {
+    border-bottom: 2px solid white;
+}
+
+nav a:hover {
+    border-bottom: 2px solid white;
+}
+
+.contact-button {
+    background: white;
+    color: black;
+    padding: 15px 32px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 45px 5% 100px;
+}
+
+h1 {
+    font-family: Arial, sans-serif;
+    font-size: 36px;
+    margin: 0 0 45px;
+}
+
+.repertoire {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.column img {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+footer {
+    background: #0b0b0b;
+    text-align: center;
+    padding: 35px 20px;
+    font-size: 16px;
+}
+
+@media (max-width: 750px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 17px;
+    }
+
+    .repertoire {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .column ul {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="fotos.html">Foto's</a>
+        <a href="videos.html">Video's</a>
+        <a href="repertoire.html" class="active">Repertoire</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <a class="contact-button" href="contact.html">
+        Neem contact op
+    </a>
+</header>
+
+<main>
+
+<h1>Een greep uit het repertoire</h1>
+
+<div class="repertoire">
+
+    <section class="column">
+        <img src="images/foto-31.webp"
+             alt="The Park Experience">
+
+        <ul>
+            <li>Anyhow</li>
+            <li>Can't Find My Way Home</li>
+            <li>Comes A Time</li>
+            <li>Darling Be Home Soon</li>
+            <li>Dead Flowers</li>
+            <li>Don't Stop</li>
+            <li>Down And Out</li>
+            <li>Dreams</li>
+            <li>Freight Train</li>
+            <li>Garanteed</li>
+            <li>Going Up The Country</li>
+            <li>Heart Of Gold</li>
+            <li>Here Comes The Rain Again</li>
+            <li>Horse With No Name</li>
+            <li>Hurt</li>
+            <li>I Can See Clearly Now</li>
+        </ul>
+    </section>
+
+    <section class="column">
+        <img src="images/foto-35.webp"
+             alt="The Park Experience">
+
+        <ul>
+            <li>I'd Rather Go Blind</li>
+            <li>If The Sea Was Whiskey</li>
+            <li>In The Summertime</li>
+            <li>Jolene</li>
+            <li>Let Love Rule</li>
+            <li>Lovely Day</li>
+            <li>Loving Whiskey</li>
+            <li>Man Of Constant Sorrow</li>
+            <li>Make You Feel My Love</li>
+            <li>Moondance</li>
+            <li>Need Your Love So Bad</li>
+            <li>Night And Day</li>
+            <li>Nobody's Wife</li>
+            <li>None Of Us Are Free</li>
+            <li>On The Road Again</li>
+            <li>Papa Was A Rolling Stone</li>
+            <li>Perfect Day</li>
+        </ul>
+    </section>
+
+    <section class="column">
+        <img src="images/foto-40.webp"
+             alt="The Park Experience">
+
+        <ul>
+            <li>Sitting On Top Of The World</li>
+            <li>Stormy Monday</li>
+            <li>Sugar Man</li>
+            <li>Summertime</li>
+            <li>Tennessee Whiskey</li>
+            <li>Till I Found You</li>
+            <li>Turn Me On</li>
+            <li>Up Around The Bend</li>
+            <li>Valerie</li>
+            <li>Venus</li>
+            <li>White Rabbit</li>
+            <li>Why Can't We Live Together</li>
+            <li>Window Of My Eyes</li>
+            <li>Working Class Hero</li>
+            <li>You Got The Silver</li>
+        </ul>
+    </section>
+
+</div>
+
+</main>
+
+<footer>
+    © The Park Experience
+</footer>
+
+</body>
+</html>
