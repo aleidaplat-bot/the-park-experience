@@ -1,0 +1,28 @@
+media:
+  input: .
+  output: /
+content:
+  - name: blog
+    label: Blogberichten
+    type: file
+    path: blog.json
+    fields:
+      - name: posts
+        label: Blogberichten
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Titel
+            type: string
+            required: true
+          - name: date
+            label: Datum
+            type: string
+          - name: body
+            label: Tekst
+            type: text
+          - name: photos
+            label: Foto's
+            type: image
+            list: true
