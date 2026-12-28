@@ -24,5 +24,22 @@ content:
             type: text
           - name: photos
             label: Foto's
-            type: image
+            type: object
             list: true
+            fields:
+              - name: image
+                label: Foto
+                type: image
+                required: true
+              - name: size
+                label: Formaat
+                type: select
+                default: middel
+                options:
+                  values:
+                    - value: klein
+                      label: Klein
+                    - value: middel
+                      label: Middel
+                    - value: groot
+                      label: Groot
