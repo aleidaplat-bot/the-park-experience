@@ -277,14 +277,15 @@ const gallery = document.getElementById('gallery');
 const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightbox-image');
 
-const totalPhotos = 45;
+let photos = [];
+let totalPhotos = 0;
 let currentPhoto = 1;
 
 function photoPath(number) {
-    return 'images/foto-' +
-        String(number).padStart(2, '0') + '.webp';
+    return photos[number-1];
 }
 
+function renderPhotos(){
 for (let i = 1; i <= totalPhotos; i++) {
     const img = document.createElement('img');
 
@@ -305,6 +306,7 @@ for (let i = 1; i <= totalPhotos; i++) {
     gallery.appendChild(img);
 }
 
+}
 function openPhoto(number) {
     currentPhoto = number;
     lightboxImage.src = photoPath(currentPhoto);
@@ -348,5 +350,8 @@ document.addEventListener('keydown', event => {
 });
 </script>
 
+<script>
+fetch('fotos.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{photos=d.photos;totalPhotos=photos.length;renderPhotos();}).catch(console.error);
+</script>
 </body>
 </html>

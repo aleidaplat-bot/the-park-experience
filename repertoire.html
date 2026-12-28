@@ -232,5 +232,8 @@ footer {
     © The Park Experience
 </footer>
 
+<script>
+fetch('repertoire.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{document.querySelector("main h1").textContent=d.title;const root=document.querySelector(".repertoire");root.replaceChildren();for(const c of d.columns){const section=document.createElement("section");section.className="column";const img=document.createElement("img");img.src=c.photo;img.alt="The Park Experience";const ul=document.createElement("ul");for(const song of c.songs){const li=document.createElement("li");li.textContent=song;ul.append(li)}section.append(img,ul);root.append(section)}}).catch(console.error);
+</script>
 </body>
 </html>

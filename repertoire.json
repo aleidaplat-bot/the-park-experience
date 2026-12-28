@@ -1,0 +1,68 @@
+{
+  "title": "Een greep uit het repertoire",
+  "columns": [
+    {
+      "photo": "/images/foto-31.webp",
+      "songs": [
+        "Anyhow",
+        "Can't Find My Way Home",
+        "Comes A Time",
+        "Darling Be Home Soon",
+        "Dead Flowers",
+        "Don't Stop",
+        "Down And Out",
+        "Dreams",
+        "Freight Train",
+        "Garanteed",
+        "Going Up The Country",
+        "Heart Of Gold",
+        "Here Comes The Rain Again",
+        "Horse With No Name",
+        "Hurt",
+        "I Can See Clearly Now"
+      ]
+    },
+    {
+      "photo": "/images/foto-35.webp",
+      "songs": [
+        "I'd Rather Go Blind",
+        "If The Sea Was Whiskey",
+        "In The Summertime",
+        "Jolene",
+        "Let Love Rule",
+        "Lovely Day",
+        "Loving Whiskey",
+        "Man Of Constant Sorrow",
+        "Make You Feel My Love",
+        "Moondance",
+        "Need Your Love So Bad",
+        "Night And Day",
+        "Nobody's Wife",
+        "None Of Us Are Free",
+        "On The Road Again",
+        "Papa Was A Rolling Stone",
+        "Perfect Day"
+      ]
+    },
+    {
+      "photo": "/images/foto-40.webp",
+      "songs": [
+        "Sitting On Top Of The World",
+        "Stormy Monday",
+        "Sugar Man",
+        "Summertime",
+        "Tennessee Whiskey",
+        "Till I Found You",
+        "Turn Me On",
+        "Up Around The Bend",
+        "Valerie",
+        "Venus",
+        "White Rabbit",
+        "Why Can't We Live Together",
+        "Window Of My Eyes",
+        "Working Class Hero",
+        "You Got The Silver"
+      ]
+    }
+  ]
+}

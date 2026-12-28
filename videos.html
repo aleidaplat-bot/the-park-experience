@@ -194,23 +194,11 @@ footer {
 </footer>
 
 <script>
-const videos = [
-    "eJmpTmHgb0s",
-    "NnhQNqfg-7k",
-    "gtQYnK_NXZU",
-    "qvAc-K9yY6E",
-    "3bepndoUzrA",
-    "Tf5oe4hAqlo",
-    "jrS0SWaclcI",
-    "SAnZqM41Jcw",
-    "RxrYhMYuo0E",
-    "Ivys3zt0d-o",
-    "Mek8Jm9xWUo",
-    "RS8xk_FJH8Y"
-];
+
 
 const grid = document.getElementById("video-grid");
 
+function renderVideos(videos){
 videos.forEach((id, index) => {
     const video = document.createElement("div");
     video.className = "video";
@@ -247,7 +235,11 @@ videos.forEach((id, index) => {
 
     grid.appendChild(video);
 });
+}
 </script>
 
+<script>
+fetch('videos.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{const ids=d.videos.map(v=>{v=v.trim();if(/^[\w-]{11}$/.test(v))return v;try{const u=new URL(v);if(u.hostname==='youtu.be')return u.pathname.slice(1);if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname))return u.searchParams.get('v')||u.pathname.split('/').pop();}catch{}return ''}).filter(v=>v&&/^[\w-]{11}$/.test(v));renderVideos(ids);}).catch(console.error);
+</script>
 </body>
 </html>
