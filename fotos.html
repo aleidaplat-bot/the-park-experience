@@ -1,0 +1,352 @@
+ <!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foto's | The Park Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Open+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #080808;
+    --grey: #555354;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--grey);
+    color: var(--white);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.65;
+}
+
+a {
+    color: inherit;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--black);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 4%;
+    gap: 25px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    border-bottom: 2px solid white;
+}
+
+.button {
+    display: inline-block;
+    background: white;
+    color: #333;
+    text-decoration: none;
+    padding: 10px 30px;
+    border-radius: 4px;
+}
+
+.button:hover {
+    background: #dedcdc;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 0;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+main {
+    width: 84%;
+    max-width: 1240px;
+    margin: auto;
+    padding: 150px 0 70px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 20px;
+}
+
+.gallery img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 420px;
+    margin: auto;
+    cursor: zoom-in;
+    transition: opacity 0.2s;
+}
+
+.gallery img:hover {
+    opacity: 0.85;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 85vw;
+    max-height: 88vh;
+    object-fit: contain;
+}
+
+.lightbox button {
+    position: absolute;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 36px;
+    cursor: pointer;
+    padding: 12px;
+}
+
+.close {
+    top: 10px;
+    right: 20px;
+}
+
+.prev {
+    left: 5px;
+}
+
+.next {
+    right: 5px;
+}
+
+footer {
+    background: var(--black);
+    padding: 35px 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+@media (max-width: 900px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: var(--black);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    header.menu-open .nav-links {
+        display: flex;
+    }
+
+    main {
+        width: 90%;
+        padding-top: 120px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        max-height: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="header">
+    <nav aria-label="Hoofdnavigatie">
+
+        <button class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Menu openen"
+                aria-expanded="false"
+                aria-controls="nav-links">☰</button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="fotos.html" class="active">Foto's</a>
+            <a href="videos.html">Video's</a>
+            <a href="repertoire.html">Repertoire</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <a href="contact.html" class="button">
+            Neem contact op
+        </a>
+
+    </nav>
+</header>
+
+<main>
+    <div class="gallery" id="gallery"></div>
+</main>
+
+<div class="lightbox" id="lightbox">
+    <button class="close" aria-label="Sluiten">×</button>
+    <button class="prev" aria-label="Vorige foto">❮</button>
+    <img id="lightbox-image" alt="Vergrote foto">
+    <button class="next" aria-label="Volgende foto">❯</button>
+</div>
+
+<footer>
+    <p>© The Park Experience</p>
+    <p>Acoustic Live Music</p>
+    <p><a href="contact.html">Contact</a></p>
+</footer>
+
+<script>
+const header = document.getElementById('header');
+const menuToggle = document.getElementById('menu-toggle');
+
+menuToggle.addEventListener('click', function () {
+    const isOpen = header.classList.toggle('menu-open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    menuToggle.setAttribute('aria-label',
+        isOpen ? 'Menu sluiten' : 'Menu openen');
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+});
+
+const gallery = document.getElementById('gallery');
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+
+const totalPhotos = 45;
+let currentPhoto = 1;
+
+function photoPath(number) {
+    return 'images/foto-' +
+        String(number).padStart(2, '0') + '.webp';
+}
+
+for (let i = 1; i <= totalPhotos; i++) {
+    const img = document.createElement('img');
+
+    img.src = photoPath(i);
+    img.alt = 'The Park Experience – foto ' + i;
+    img.loading = 'lazy';
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+
+    img.addEventListener('click', () => openPhoto(i));
+    img.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openPhoto(i);
+        }
+    });
+
+    gallery.appendChild(img);
+}
+
+function openPhoto(number) {
+    currentPhoto = number;
+    lightboxImage.src = photoPath(currentPhoto);
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closePhoto() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function changePhoto(direction) {
+    currentPhoto += direction;
+
+    if (currentPhoto < 1) currentPhoto = totalPhotos;
+    if (currentPhoto > totalPhotos) currentPhoto = 1;
+
+    lightboxImage.src = photoPath(currentPhoto);
+}
+
+document.querySelector('.close')
+    .addEventListener('click', closePhoto);
+
+document.querySelector('.prev')
+    .addEventListener('click', () => changePhoto(-1));
+
+document.querySelector('.next')
+    .addEventListener('click', () => changePhoto(1));
+
+lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) closePhoto();
+});
+
+document.addEventListener('keydown', event => {
+    if (!lightbox.classList.contains('open')) return;
+
+    if (event.key === 'Escape') closePhoto();
+    if (event.key === 'ArrowLeft') changePhoto(-1);
+    if (event.key === 'ArrowRight') changePhoto(1);
+});
+</script>
+
+</body>
+</html>
